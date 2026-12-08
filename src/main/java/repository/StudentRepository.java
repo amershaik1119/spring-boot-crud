@@ -1,14 +1,12 @@
 package repository;
 
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import entity.Student;
 
 @Repository
-public class StudentRepository {
+public interface StudentRepository extends JpaRepository<Student, Long>  {
 
-	public Student saveStudent(Student studentReq) {
-		System.out.println("inside student repo");
-		return null;
-	}
+	
 }
