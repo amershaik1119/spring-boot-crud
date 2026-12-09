@@ -64,7 +64,6 @@ public class StudentController {
 		Student studentreq=studentService.updateStudent(id,student);
 		
 		if(studentreq==null) {
-			System.out.println("null");
 			return ResponseEntity.notFound().build();
 		}
 		return ResponseEntity.ok(studentreq);	
