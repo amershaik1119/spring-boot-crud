@@ -7,11 +7,13 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import entity.Student;
@@ -37,8 +39,8 @@ public class StudentController {
 				.body(student);
 	}
 	
-	@GetMapping("/get/{id}")
-	public ResponseEntity getOneStudent(@PathVariable Long id) {
+	@GetMapping("/get")
+	public ResponseEntity getOneStudent(@RequestParam Long id) {
 		Student studentResp= studentService.getStudent(id);
 		if(studentResp==null) {
 			return ResponseEntity.notFound().build();
@@ -57,11 +59,12 @@ public class StudentController {
 	}
 	
 	@PutMapping("/update/{id}")
-	public ResponseEntity updateStudent(@PathVariable Long id,@RequestBody Student student) {
+	public ResponseEntity<Student> updateStudent(@PathVariable Long id,@RequestBody Student student) {
 		
 		Student studentreq=studentService.updateStudent(id,student);
 		
 		if(studentreq==null) {
+			System.out.println("null");
 			return ResponseEntity.notFound().build();
 		}
 		return ResponseEntity.ok(studentreq);	
@@ -75,5 +78,15 @@ public class StudentController {
 		}
 		return ResponseEntity.ok("Record deleted");
 	}
+	
+	@PatchMapping("/delete-soft/{id}")
+	public ResponseEntity<String> deleteStudentSoftly(@PathVariable Long id) {
+		Boolean isDeleted= studentService.deleteStudentSoftly(id);
+		if(!isDeleted) {
+			return ResponseEntity.notFound().build();
+		}
+		return ResponseEntity.ok("Record deleted");
+	}
+	
 	
 }

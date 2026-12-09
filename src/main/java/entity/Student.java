@@ -1,17 +1,21 @@
 package entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
 public class Student {
 	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
 	private String name;
 	private int age;
 	private int rollNo;
 	private String email;
 	private String subject;
+	private Boolean deleted;
 	
 	
 	public long getId() {
@@ -50,5 +54,12 @@ public class Student {
 	public void setSubject(String subject) {
 		this.subject = subject;
 	}
+	public Boolean getDeleted() {
+		return deleted;
+	}
+	public void setDeleted(Boolean deleted) {
+		this.deleted = deleted;
+	}
+	
 	
 }
