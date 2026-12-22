@@ -16,7 +16,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.demo.dto.CreateStudentRequestDTO;
+import com.example.demo.dto.CreateStudentRespDTO;
+import com.example.demo.dto.UpdateStudentRequestDTO;
+import com.example.demo.dto.UpdateStudentResponseDTO;
+
 import entity.Student;
+import jakarta.validation.Valid;
 import service.StudentService;
 
 @RestController
@@ -30,18 +36,19 @@ public class StudentController {
 	
 	
 	@PostMapping("/create")
-	public ResponseEntity createStudent(@RequestBody Student student) {
+	public ResponseEntity<CreateStudentRespDTO> createStudent(@Valid @RequestBody CreateStudentRequestDTO createStudentRequestDTO) {
 		
-		Student studentreq=studentService.createStudent(student);
+		CreateStudentRespDTO createStudentResp=
+				studentService.createStudent(createStudentRequestDTO);
 		
 		return ResponseEntity
 				.status(HttpStatus.CREATED)
-				.body(student);
+				.body(createStudentResp);
 	}
 	
 	@GetMapping("/get")
 	public ResponseEntity getOneStudent(@RequestParam Long id) {
-		Student studentResp= studentService.getStudent(id);
+		CreateStudentRespDTO studentResp= studentService.getStudent(id);
 		if(studentResp==null) {
 			return ResponseEntity.notFound().build();
 		}
@@ -49,8 +56,8 @@ public class StudentController {
 	}
 	
 	@GetMapping("/getAll")
-	public ResponseEntity<List<Student>> getAllStudent() {
-		List<Student> studentList= studentService.getAllStudent();
+	public ResponseEntity<List<CreateStudentRespDTO>> getAllStudent() {
+		List<CreateStudentRespDTO> studentList= studentService.getAllStudent();
 		
 		if(studentList.isEmpty()) {
 			return ResponseEntity.notFound().build();
@@ -59,9 +66,9 @@ public class StudentController {
 	}
 	
 	@PutMapping("/update/{id}")
-	public ResponseEntity<Student> updateStudent(@PathVariable Long id,@RequestBody Student student) {
+	public ResponseEntity<UpdateStudentResponseDTO> updateStudent(@PathVariable Long id,@Valid @RequestBody UpdateStudentRequestDTO updateStudentRequestDTO) {
 		
-		Student studentreq=studentService.updateStudent(id,student);
+		UpdateStudentResponseDTO studentreq=studentService.updateStudent(id,updateStudentRequestDTO);
 		
 		if(studentreq==null) {
 			return ResponseEntity.notFound().build();
