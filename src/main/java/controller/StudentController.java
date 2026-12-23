@@ -35,7 +35,7 @@ public class StudentController {
 	}
 	
 	
-	@PostMapping("/create")
+	@PostMapping
 	public ResponseEntity<CreateStudentRespDTO> createStudent(@Valid @RequestBody CreateStudentRequestDTO createStudentRequestDTO) {
 		
 		CreateStudentRespDTO createStudentResp=
@@ -46,8 +46,8 @@ public class StudentController {
 				.body(createStudentResp);
 	}
 	
-	@GetMapping("/get")
-	public ResponseEntity getOneStudent(@RequestParam Long id) {
+	@GetMapping("/{id}")
+	public ResponseEntity getOneStudent(@PathVariable Long id) {
 		CreateStudentRespDTO studentResp= studentService.getStudent(id);
 		if(studentResp==null) {
 			return ResponseEntity.notFound().build();
@@ -55,7 +55,7 @@ public class StudentController {
 		return ResponseEntity.ok(studentResp);
 	}
 	
-	@GetMapping("/getAll")
+	@GetMapping
 	public ResponseEntity<List<CreateStudentRespDTO>> getAllStudent() {
 		List<CreateStudentRespDTO> studentList= studentService.getAllStudent();
 		
@@ -65,7 +65,7 @@ public class StudentController {
 		return ResponseEntity.ok(studentList);
 	}
 	
-	@PutMapping("/update/{id}")
+	@PutMapping("/{id}")
 	public ResponseEntity<UpdateStudentResponseDTO> updateStudent(@PathVariable Long id,@Valid @RequestBody UpdateStudentRequestDTO updateStudentRequestDTO) {
 		
 		UpdateStudentResponseDTO studentreq=studentService.updateStudent(id,updateStudentRequestDTO);
@@ -76,7 +76,7 @@ public class StudentController {
 		return ResponseEntity.ok(studentreq);	
 	}
 	
-	@DeleteMapping("/delete/{id}")
+	@DeleteMapping("/{id}")
 	public ResponseEntity<String> deleteStudent(@PathVariable Long id) {
 		Boolean isDeleted= studentService.deleteStudent(id);
 		if(!isDeleted) {
