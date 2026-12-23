@@ -35,7 +35,7 @@ public class StudentController {
 	}
 	
 	
-	@PostMapping("/create")
+	@PostMapping
 	public ResponseEntity<CreateStudentRespDTO> createStudent(@Valid @RequestBody CreateStudentRequestDTO createStudentRequestDTO) {
 		
 		CreateStudentRespDTO createStudentResp=
@@ -46,52 +46,40 @@ public class StudentController {
 				.body(createStudentResp);
 	}
 	
-	@GetMapping("/get")
-	public ResponseEntity getOneStudent(@RequestParam Long id) {
+	@GetMapping("/{id}")
+	public ResponseEntity getOneStudent(@PathVariable Long id) {
 		CreateStudentRespDTO studentResp= studentService.getStudent(id);
-		if(studentResp==null) {
-			return ResponseEntity.notFound().build();
-		}
+		
 		return ResponseEntity.ok(studentResp);
 	}
 	
-	@GetMapping("/getAll")
+	@GetMapping
 	public ResponseEntity<List<CreateStudentRespDTO>> getAllStudent() {
 		List<CreateStudentRespDTO> studentList= studentService.getAllStudent();
 		
-		if(studentList.isEmpty()) {
-			return ResponseEntity.notFound().build();
-		}
 		return ResponseEntity.ok(studentList);
 	}
 	
-	@PutMapping("/update/{id}")
+	@PutMapping("/{id}")
 	public ResponseEntity<UpdateStudentResponseDTO> updateStudent(@PathVariable Long id,@Valid @RequestBody UpdateStudentRequestDTO updateStudentRequestDTO) {
 		
 		UpdateStudentResponseDTO studentreq=studentService.updateStudent(id,updateStudentRequestDTO);
 		
-		if(studentreq==null) {
-			return ResponseEntity.notFound().build();
-		}
 		return ResponseEntity.ok(studentreq);	
 	}
 	
-	@DeleteMapping("/delete/{id}")
+	@DeleteMapping("/{id}")
 	public ResponseEntity<String> deleteStudent(@PathVariable Long id) {
-		Boolean isDeleted= studentService.deleteStudent(id);
-		if(!isDeleted) {
-			return ResponseEntity.notFound().build();
-		}
-		return ResponseEntity.ok("Record deleted");
+		studentService.deleteStudent(id);
+		
+		return ResponseEntity.noContent().build();
 	}
 	
 	@PatchMapping("/delete-soft/{id}")
 	public ResponseEntity<String> deleteStudentSoftly(@PathVariable Long id) {
-		Boolean isDeleted= studentService.deleteStudentSoftly(id);
-		if(!isDeleted) {
-			return ResponseEntity.notFound().build();
-		}
-		return ResponseEntity.ok("Record deleted");
+		studentService.deleteStudentSoftly(id);
+		
+		return ResponseEntity.noContent().build();
 	}
 	
 	
